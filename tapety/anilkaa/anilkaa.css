@@ -79,3 +79,11 @@
     border-radius: 4px 0 0 4px;
     backdrop-filter: blur(10px) saturate(4) brightness(1.6);
 }
+
+/* Nowy pasek zakładek (tabBar_lg7KTV) */
+.tabBar_lg7KTV,
+[class*="tabBar_lg7KTV"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
