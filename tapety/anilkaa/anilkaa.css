@@ -1,5 +1,5 @@
 /**
-* @name Anilka
+* @name 1
 * @author ✞HEX✞#0780
 * @description ✞ OD HEX ✞
 * @version ✞ A chuj cie to obchodzi jaka ale pytac mozesz ✞
@@ -80,10 +80,103 @@
     backdrop-filter: blur(10px) saturate(4) brightness(1.6);
 }
 
+/* Przesunięcie napisu z górnego paska na lewo od przycisków okna */
+.visual-refresh:not(.platform-osx) .leading_3zSH5d::before {
+    position: fixed !important;
+    top: 10px !important;
+    right: 235px !important;
+    left: auto !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+    z-index: 1000 !important;
+    white-space: nowrap !important;
+}
+
 /* Nowy pasek zakładek (tabBar_lg7KTV) */
 .tabBar_lg7KTV,
 [class*="tabBar_lg7KTV"] {
     background: transparent !important;
     background-color: transparent !important;
     border-color: transparent !important;
+    gap: 4px;
+}
+.tabBar_lg7KTV > div,
+.tabBar_lg7KTV [role="tab"],
+[class*="tabBar_lg7KTV"] [role="tab"] {
+    background: var(--hsl-card-shading);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tabBar_lg7KTV > div:hover,
+.tabBar_lg7KTV [role="tab"]:hover,
+[class*="tabBar_lg7KTV"] [role="tab"]:hover {
+    background: hsl(from var(--hsl-main-color) h s l / 0.35);
+    border-color: var(--hsl-hover-color);
+    box-shadow: 0 0 8px hsl(from var(--hsl-hover-color) h s l / 0.45);
+}
+.tabBar_lg7KTV [aria-selected="true"],
+.tabBar_lg7KTV [class*="selected_"],
+.tabBar_lg7KTV [class*="active_"],
+[class*="tabBar_lg7KTV"] [aria-selected="true"],
+[class*="tabBar_lg7KTV"] [class*="selected_"],
+[class*="tabBar_lg7KTV"] [class*="active_"] {
+    background: var(--hsl-main-color) !important;
+    border-color: var(--hsl-hover-color) !important;
+    color: var(--text-strong) !important;
+    box-shadow: 0 0 10px hsl(from var(--hsl-hover-color) h s l / 0.6);
+}
+.newTabButton_lg7KTV,
+[class*="newTabButton_lg7KTV"] {
+    border-radius: 6px;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.newTabButton_lg7KTV:hover,
+[class*="newTabButton_lg7KTV"]:hover {
+    background: hsl(from var(--hsl-main-color) h s l / 0.5) !important;
+    box-shadow: 0 0 8px hsl(from var(--hsl-hover-color) h s l / 0.5);
+}
+
+/* Poświata (glow) na aktywnym kanale, pasku przewijania i mówieniu na VC */
+.wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N::before,
+.interactive_zln_tS.interactiveSelected_zln_tS::before {
+    box-shadow: 0 0 10px 1px hsl(from var(--hsl-hover-color) h s l / 0.55);
+}
+:is(:is(.auto_JFqgFB, .auto_tqapBM), :is(.thin_JFqgFB, .thin_tqapBM))::-webkit-scrollbar-thumb {
+    box-shadow: 0 0 6px hsl(from var(--hsl-hover-color) h s l / 0.55);
+}
+:is(:is(.auto_JFqgFB, .auto_tqapBM), :is(.thin_JFqgFB, .thin_tqapBM))::-webkit-scrollbar-thumb:hover,
+:is(:is(.auto_JFqgFB, .auto_tqapBM), :is(.thin_JFqgFB, .thin_tqapBM))::-webkit-scrollbar-thumb:active {
+    background-color: var(--hsl-hover-color);
+    box-shadow: 0 0 10px var(--hsl-hover-color);
+}
+.border_7NOr2f.speaking__2f4f7,
+[class*="border_"][class*="speaking_"] {
+    box-shadow:
+        inset 0 0 0 2px var(--hsl-main-color),
+        inset 0 0 12px 1px var(--hsl-hover-color);
+}
+[class*="avatarSpeaking_"] {
+    box-shadow:
+        0 0 0 2px var(--hsl-main-color),
+        0 0 10px 2px var(--hsl-hover-color) !important;
+}
+
+/* Biały kolor nazwy kanału/serwera pod "Nawiązano połączenie" */
+.connection_9U6LUN .channel_9U6LUN,
+.connection_9U6LUN .channel_9U6LUN *,
+[class*="connection_"] [class*="channel_"],
+[class*="connection_"] [class*="channel_"] *,
+[class*="connection_"] [class*="subtext_"] {
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Białe ikonki w menu prywatnych wiadomości (Znajomi, Żądania, Nitro, Sklep, Zadania) */
+[class*="privateChannels_"] [class*="link_"] svg,
+[class*="privateChannels_"] [class*="linkButtonIcon_"],
+[class*="privateChannels_"] [class*="avatar_"] svg {
+    color: #ffffff !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
 }
